@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Icon Link</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .gmail-icon {
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ea4335, #fbbc05, #34a853, #4285f4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gmail-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gmail-icon:active {
+            transform: scale(0.95);
+        }
+
+        .gmail-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMwIDEwSDEwQzguOSAxMCA4IDEwLjkgOCAxMlYyOEM4IDI5LjEgOC45IDMwIDEwIDMwSDMwQzMxLjEgMzAgMzIgMjkuMSAzMiAyOFYxMkMzMiAxMC45IDMxLjEgMTAgMzAgMTBaTTMwIDEyTDIwIDIwTDEwIDEySDMwWk0zMCAyOEgxMFYxNEwyMCAyMkwzMCAxNFYyOFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        .title {
+            color: white;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        /* Ripple effect */
+        .gmail-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .gmail-icon.clicked::after {
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="gmail-icon" id="gmailIcon"></div>
+        <h1 class="title">Gmail Access</h1>
+        <p class="subtitle">Click the icon to open your Gmail account</p>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Gmail icon click event
+            $('#gmailIcon').click(function() {
+                // Add clicked class for ripple effect
+                $(this).addClass('clicked');
+                
+                // Remove the class after animation
+                setTimeout(() => {
+                    $(this).removeClass('clicked');
+                }, 600);
+                
+                // Open Gmail in a new tab
+                window.open('https://mail.google.com', '_blank');
+                
+                // Optional: Show a brief confirmation message
+                $('.subtitle').text('Opening Gmail...').fadeOut(1000).fadeIn(1000, function() {
+                    $(this).text('Click the icon to open your Gmail account');
+                });
+            });
+
+            // Add hover effect with jQuery
+            $('#gmailIcon').hover(
+                function() {
+                    $('.subtitle').text('Click to access Gmail');
+                },
+                function() {
+                    $('.subtitle').text('Click the icon to open your Gmail account');
+                }
+            );
+
+            // Add keyboard accessibility
+            $('#gmailIcon').attr('tabindex', '0').keypress(function(e) {
+                if (e.which === 13 || e.which === 32) { // Enter or Space key
+                    $(this).click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
